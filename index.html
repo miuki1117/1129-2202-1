@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf3f1">
+  <title>沐禾家庭診所｜安心預約・健康照護</title>
+  <style>
+    :root {
+      --ink:#203b3a; --muted:#687e7a; --teal:#397d73; --teal-dark:#28665d;
+      --mint:#eaf3f1; --paper:#fbfcfa; --line:#dce8e4; --white:#fff;
+      --gold:#a66a26; --gold-bg:#fff4e4; --red:#a34f4f; --red-bg:#faeeee;
+      --shadow:0 16px 42px rgba(36,76,69,.08); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .container{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{background:#f1f7f5;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .topbar .container{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+    header{position:sticky;top:0;z-index:20;background:rgba(251,252,250,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,232,228,.8)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:.04em}
+    .brand-mark{width:39px;height:39px;border-radius:13px;background:var(--teal);color:white;display:grid;place-items:center;font-size:23px}
+    .nav-links{display:flex;align-items:center;gap:25px;color:#526c67;font-size:14px}
+    .nav-links a:hover{color:var(--teal-dark)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;background:var(--teal);color:#fff;font-weight:700;transition:.2s}
+    .btn:hover{background:var(--teal-dark);transform:translateY(-1px)}
+    .btn-outline{background:transparent;border:1px solid var(--teal);color:var(--teal)}
+    .btn-outline:hover{color:white}
+    .hero{padding:70px 0 62px;background:linear-gradient(115deg,#eaf3f1 0%,#f6f8f3 65%,#fdfaf4 100%);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--teal-dark);font-size:13px;font-weight:800;letter-spacing:.12em}
+    .eyebrow:before{content:"";width:22px;height:1px;background:var(--teal)}
+    h1{font-size:clamp(36px,5vw,58px);line-height:1.2;letter-spacing:.02em;margin:18px 0}
+    h1 span{color:var(--teal)}
+    .hero p{color:#5c7470;max-width:530px;font-size:17px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .hero-note{font-size:12px!important;margin-top:18px;color:#718681!important}
+    .hero-art{min-height:330px;position:relative;display:grid;place-items:center}
+    .hero-circle{width:min(340px,80vw);aspect-ratio:1;border-radius:50%;background:#d7e9e3;position:relative;display:grid;place-items:center}
+    .hero-circle:before,.hero-circle:after{content:"";position:absolute;border:1px solid rgba(57,125,115,.2);border-radius:50%;inset:22px}
+    .hero-circle:after{inset:-18px}
+    .clinic-illustration{font-size:112px;filter:drop-shadow(0 15px 15px rgba(44,93,82,.14))}
+    .floating-card{position:absolute;background:white;padding:14px 18px;border-radius:16px;box-shadow:var(--shadow);font-size:13px;color:var(--muted)}
+    .floating-card strong{display:block;color:var(--ink);font-size:15px}
+    .float-one{top:28px;right:0}.float-two{bottom:22px;left:0}
+    section{padding:76px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
+    .kicker{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.14em}
+    h2{font-size:clamp(27px,3vw,36px);margin:5px 0 0;line-height:1.3}
+    .section-desc{color:var(--muted);max-width:500px;margin:0;font-size:14px}
+    .doctor-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center}
+    .doctor-photo{min-height:350px;border-radius:28px;background:linear-gradient(145deg,#dcebe6,#f2eee4);display:grid;place-items:center;position:relative;overflow:hidden}
+    .doctor-photo .portrait{font-size:145px;filter:grayscale(.15)}
+    .photo-caption{position:absolute;bottom:18px;left:18px;background:rgba(255,255,255,.85);padding:8px 14px;border-radius:99px;font-size:12px;color:var(--muted)}
+    .doctor-info h3{font-size:27px;margin:0 0 4px}
+    .doctor-info .role{color:var(--teal);font-weight:700;font-size:14px}
+    .doctor-info p{color:var(--muted)}
+    .info-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+    .info-point{padding:16px;background:#f1f6f4;border-radius:15px}
+    .info-point strong{display:block;font-size:14px;margin-bottom:4px}
+    .info-point span{font-size:13px;color:var(--muted)}
+    .schedule-wrap{background:#f1f6f4;border-radius:24px;padding:24px;overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:620px;background:white;border-radius:16px;overflow:hidden}
+    th,td{text-align:center;padding:17px 12px;border-bottom:1px solid var(--line);font-size:14px}
+    th{background:#e5f0ec;color:#42635d;font-weight:800}
+    tr:last-child td{border-bottom:0}
+    td:first-child{font-weight:700;text-align:left;padding-left:22px}
+    .closed{color:#a2aaa7}.special{color:var(--gold);font-weight:700}
+    .table-note{font-size:12px;color:var(--muted);margin:14px 4px 0}
+    .booking-section{background:#f6f8f5}
+    .booking-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+    .slot-panel,.form-panel,.content-card,.traffic-card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:25px;box-shadow:0 8px 25px rgba(36,76,69,.035)}
+    .slot-panel h3,.form-panel h3{margin:0 0 5px;font-size:20px}
+    .subtext{margin:0 0 20px;color:var(--muted);font-size:13px}
+    .date-row{display:flex;gap:9px;overflow-x:auto;padding:2px 1px 14px}
+    .date-btn{min-width:74px;border:1px solid var(--line);border-radius:14px;background:white;padding:9px 10px;color:var(--muted)}
+    .date-btn strong{display:block;font-size:18px;color:var(--ink)}
+    .date-btn.active{background:var(--teal);border-color:var(--teal);color:#eaf5f1}
+    .date-btn.active strong{color:white}
+    .slot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+    .slot{border:1px solid var(--line);border-radius:15px;padding:13px;background:#fff;text-align:left;position:relative}
+    .slot:hover:not(:disabled){border-color:var(--teal);background:#f8fbfa}
+    .slot.selected{border:2px solid var(--teal);background:#f0f7f4;padding:12px}
+    .slot:disabled{cursor:not-allowed;opacity:.65;background:#f7f7f6}
+    .slot-time{display:block;font-weight:800;font-size:16px}
+    .slot-count{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+    .status{display:inline-block;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:800;margin-top:9px}
+    .available{background:#e6f4ed;color:#2d7659}.nearly{background:var(--gold-bg);color:var(--gold)}.full{background:var(--red-bg);color:var(--red)}
+    .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:12px}
+    .legend .status{margin:0 5px 0 0}
+    .form-panel{position:sticky;top:96px}
+    .field{margin:15px 0}
+    .field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+    .field input,.field select,.field textarea{width:100%;border:1px solid #d6e2de;border-radius:12px;padding:11px 13px;background:#fcfdfc;color:var(--ink);outline:none}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(57,125,115,.1)}
+    .field textarea{min-height:84px;resize:vertical}
+    .checkline{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted);margin:12px 0}
+    .checkline input{margin-top:5px;accent-color:var(--teal)}
+    .form-foot{font-size:11px;color:var(--muted);margin:12px 0}
+    .notice{padding:12px 14px;background:#f1f6f4;border-radius:12px;color:#5e7771;font-size:12px;margin:14px 0}
+    .health-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .content-card{padding:22px}
+    .card-icon{width:44px;height:44px;border-radius:14px;background:#eaf3f1;display:grid;place-items:center;font-size:22px;margin-bottom:15px}
+    .content-card h3{margin:0 0 8px;font-size:17px}
+    .content-card p{font-size:13px;color:var(--muted);margin:0}
+    .disclaimer{font-size:12px;color:#8a6b43;background:#fff7eb;border:1px solid #f1e2c8;padding:12px 15px;border-radius:12px;margin-top:18px}
+    .traffic-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .traffic-card h3{margin:0 0 12px;font-size:18px}
+    .traffic-item{display:flex;gap:12px;margin:13px 0;color:var(--muted);font-size:14px}
+    .traffic-item b{color:var(--ink)}
+    .queue{background:#eff6f3;border-radius:18px;padding:22px;text-align:center}
+    .queue small{color:var(--muted)}
+    .queue-number{font-size:54px;line-height:1.2;color:var(--teal);font-weight:800;margin:8px 0}
+    .queue-bar{height:7px;background:#dce9e4;border-radius:99px;overflow:hidden;margin:15px 0}
+    .queue-bar span{display:block;width:62%;height:100%;background:var(--teal);border-radius:99px}
+    footer{background:#203b3a;color:#dce9e4;padding:35px 0}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    footer p{margin:4px 0;font-size:12px;color:#b5cbc4}
+    .toast{position:fixed;right:20px;bottom:20px;z-index:50;background:#203b3a;color:white;padding:15px 19px;border-radius:14px;box-shadow:var(--shadow);max-width:340px;display:none}
+    .toast.show{display:block;animation:pop .25s ease}
+    @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:850px){.nav-links{gap:13px}.hero-grid,.doctor-grid,.booking-layout{grid-template-columns:1fr}.hero-art{min-height:280px}.form-panel{position:static}.doctor-photo{min-height:280px}.section-head{align-items:start;flex-direction:column}}
+    @media(max-width:620px){.container{width:min(100% - 28px,560px)}.topbar .container{font-size:11px}.nav{height:64px}.nav-links{display:none}.brand{font-size:17px}.hero{padding:48px 0 35px}.hero-grid{gap:16px}.hero p{font-size:15px}.hero-art{min-height:245px}.hero-circle{width:230px}.clinic-illustration{font-size:85px}.float-one{right:0;top:8px}.float-two{left:0;bottom:5px}section{padding:55px 0}.info-points,.health-grid,.traffic-grid{grid-template-columns:1fr}.schedule-wrap{padding:12px}.slot-panel,.form-panel,.content-card,.traffic-card{padding:19px}.slot-grid{gap:8px}.slot{padding:10px}.slot.selected{padding:9px}.footer-row{align-items:flex-start;flex-direction:column}.hero-actions .btn{flex:1}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>週一至週六｜提供預約與門診資訊</span><span>服務專線　(04) 2233-6688</span></div></div>
+  <header>
+    <nav class="container nav" aria-label="主要導覽">
+      <a class="brand" href="#home"><span class="brand-mark">✚</span>沐禾家庭診所</a>
+      <div class="nav-links"><a href="#doctor">醫師介紹</a><a href="#schedule">門診時間</a><a href="#booking">線上預約</a><a href="#health">衛教資訊</a><a href="#traffic">交通資訊</a></div>
+      <a class="btn" href="#booking">立即預約 <span>→</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">YOUR HEALTH, OUR CARE</div>
+          <h1>把健康照顧好，<br><span>從安心看診開始。</span></h1>
+          <p>沐禾家庭診所提供家庭醫學科一般門診與慢性病追蹤服務。以清楚溝通、細心評估，陪伴您照顧日常健康。</p>
+          <div class="hero-actions"><a class="btn" href="#booking">預約看診時段　→</a><a class="btn btn-outline" href="#schedule">查看門診時間</a></div>
+          <p class="hero-note">初診也歡迎預約｜請依現場及醫師評估安排看診</p>
+        </div>
+        <div class="hero-art" aria-label="診所健康照護插畫">
+          <div class="hero-circle"><div class="clinic-illustration">🏥</div></div>
+          <div class="floating-card float-one"><strong>細心傾聽</strong>理解每一份健康需求</div>
+          <div class="floating-card float-two"><strong>家庭醫學科</strong>日常健康照護與追蹤</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="doctor">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">MEET YOUR DOCTOR</div><h2>認識看診醫師</h2></div><p class="section-desc">以專業為基礎、以溝通為起點，讓每一次看診都更安心。</p></div>
+        <div class="doctor-grid">
+          <div class="doctor-photo"><div class="portrait" aria-hidden="true">👨🏻‍⚕️</div><div class="photo-caption">醫師形象示意圖</div></div>
+          <div class="doctor-info">
+            <h3>林昱安 醫師</h3><div class="role">家庭醫學科｜主治醫師</div>
+            <p>林醫師重視完整了解患者的生活型態與健康需求，透過充分溝通與適切評估，協助患者理解照護方向。</p>
+            <div class="info-points">
+              <div class="info-point"><strong>學歷</strong><span>國立中山醫學大學醫學系（示意資料）</span></div>
+              <div class="info-point"><strong>經歷</strong><span>區域教學醫院家庭醫學科訓練（示意資料）</span></div>
+              <div class="info-point"><strong>專長</strong><span>家庭醫學、慢性病追蹤、成人健康評估</span></div>
+              <div class="info-point"><strong>看診理念</strong><span>充分聆聽、清楚說明、共同討論照護計畫</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" style="background:#f6f8f5">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">CLINIC HOURS</div><h2>門診時間表</h2></div><p class="section-desc">實際看診安排可能依醫師行程調整，出發前可先來電確認。</p></div>
+        <div class="schedule-wrap">
+          <table aria-label="每週門診時間表">
+            <thead><tr><th>診別</th><th>星期一</th><th>星期二</th><th>星期三</th><th>星期四</th><th>星期五</th><th>星期六</th><th>星期日</th></tr></thead>
+            <tbody>
+              <tr><td>上午 09:00–12:00</td><td>一般門診</td><td>一般門診</td><td>一般門診</td><td>一般門診</td><td>一般門診</td><td>一般門診</td><td class="closed">休診</td></tr>
+              <tr><td>下午 14:00–17:00</td><td>一般門診</td><td>慢箋追蹤</td><td>一般門診</td><td>一般門診</td><td>慢箋追蹤</td><td class="closed">休診</td><td class="closed">休診</td></tr>
+              <tr><td>晚間 18:00–21:00</td><td>一般門診</td><td>一般門診</td><td class="special">成人健檢諮詢</td><td>一般門診</td><td>一般門診</td><td class="closed">休診</td><td class="closed">休診</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">※ 國定假日及特殊診次請以診所公告為準。成人健檢諮詢需先電話確認服務內容及資格。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-section" id="booking">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">ONLINE APPOINTMENT</div><h2>選擇預約時段</h2></div><p class="section-desc">先選擇日期與時段，再填寫聯絡資料。此頁為互動原型，送出不會建立真實掛號。</p></div>
+        <div class="booking-layout">
+          <div class="slot-panel">
+            <h3>可預約日期</h3><p class="subtext">以下為示範名額，實際可約狀態請以診所系統為準。</p>
+            <div class="date-row" id="dateRow" aria-label="選擇日期"></div>
+            <h3 style="font-size:16px;margin:8px 0 13px">看診時段</h3>
+            <div class="slot-grid" id="slotGrid"></div>
+            <div class="legend"><span><i class="status available">可預約</i></span><span><i class="status nearly">接近額滿</i></span><span><i class="status full">額滿</i></span></div>
+            <div class="notice">預約成功與否仍須由診所確認。若症狀急遽或有緊急不適，請立即尋求適當的緊急醫療協助。</div>
+          </div>
+          <form class="form-panel" id="bookingForm">
+            <h3>填寫預約資料</h3><p class="subtext">請確認聯絡資訊正確，以利診所與您聯繫。</p>
+            <div class="notice" id="selectedSummary">尚未選擇預約時段</div>
+            <div class="field"><label for="patientName">姓名 *</label><input id="patientName" name="name" autocomplete="name" required placeholder="請輸入姓名"></div>
+            <div class="field"><label for="phone">聯絡電話 *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9+\-\s()]{8,20}" placeholder="例如：0912-345-678"></div>
+            <div class="field"><label for="symptoms">症狀備註</label><textarea id="symptoms" name="symptoms" placeholder="簡述此次就診想詢問的事項（選填）"></textarea></div>
+            <div class="field"><label for="chronicPrescription">是否慢箋</label><select id="chronicPrescription" name="chronicPrescription"><option value="否">否／一般門診</option><option value="是">是／慢性處方箋相關</option><option value="不確定">不確定</option></select></div>
+            <div class="field"><label>提醒偏好</label>
+              <label class="checkline"><input type="checkbox" name="smsReminder" checked> 希望接收簡訊提醒（示意）</label>
+              <label class="checkline"><input type="checkbox" name="followUpReminder"> 希望接收複診提醒（示意）</label>
+            </div>
+            <div class="field"><label for="cancelRule">取消規則</label><select id="cancelRule" name="cancellationRules"><option value="我已了解：如需取消，請於看診前致電診所">我已了解：如需取消，請於看診前致電診所</option><option value="需要先聯絡診所詢問">需要先聯絡診所詢問</option></select></div>
+            <button class="btn" type="submit" style="width:100%">送出預約需求</button>
+            <p class="form-foot">本原型僅在目前頁面顯示送出結果，不會傳送或儲存個人資料。</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="health">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">HEALTH EDUCATION</div><h2>就診前小提醒</h2></div><p class="section-desc">提供一般性就醫資訊，個別診療與用藥請依醫師或藥師指示。</p></div>
+        <div class="health-grid">
+          <article class="content-card"><div class="card-icon">🩺</div><h3>常見症狀紀錄</h3><p>看診前可簡單記錄不適開始時間、出現頻率、變化情形，以及曾採取的處理方式，方便與醫師討論。</p></article>
+          <article class="content-card"><div class="card-icon">💊</div><h3>用藥提醒</h3><p>請攜帶目前使用的藥袋或藥物清單。勿自行更改藥量或停藥；若有疑問，請向醫師或藥師確認。</p></article>
+          <article class="content-card"><div class="card-icon">📅</div><h3>複診與慢箋</h3><p>請留意醫師交代的回診日期及處方箋領藥期限。若無法依約回診，請提前聯絡診所詢問安排。</p></article>
+        </div>
+        <div class="disclaimer">本網站僅提供預約與資訊參考，不取代醫師當面診斷。衛教內容為一般資訊，不能作為個人診斷或治療依據。</div>
+      </div>
+    </section>
+
+    <section id="traffic" style="background:#f1f6f4">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">VISIT US</div><h2>交通與候診資訊</h2></div><p class="section-desc">建議預留報到時間，並依現場人員指示完成報到。</p></div>
+        <div class="traffic-grid">
+          <div class="traffic-card">
+            <h3>📍 診所位置</h3>
+            <div class="traffic-item"><span>📌</span><div><b>地址</b><br>臺中市北區育德路 168 號（示意地址）</div></div>
+            <div class="traffic-item"><span>☎️</span><div><b>電話</b><br>(04) 2233-6688</div></div>
+            <div class="traffic-item"><span>🚌</span><div><b>大眾運輸</b><br>可搭乘市區公車至「育德路口」站，下車步行約 3 分鐘（示意資訊）。</div></div>
+            <div class="traffic-item"><span>🅿️</span><div><b>停車資訊</b><br>周邊設有收費停車場，車位與費率依現場公告為準。</div></div>
+          </div>
+          <div class="traffic-card">
+            <h3>目前候診狀況</h3>
+            <div class="queue"><small>即時號碼示意｜非真實候診資料</small><div class="queue-number">A026</div><b>目前看診號碼</b><div class="queue-bar"><span></span></div><small>預約報到後仍需依現場叫號順序候診</small></div>
+            <p class="subtext" style="margin:15px 0 0">請依預約時間提早 10 分鐘報到；實際候診時間可能因看診狀況而有所變動。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-row"><div><div class="brand"><span class="brand-mark">✚</span>沐禾家庭診所</div><p>以專業與關懷，陪伴每一段健康旅程。</p></div><div><p>電話：(04) 2233-6688</p><p>地址：臺中市北區育德路 168 號（示意）</p><p>© 2026 沐禾家庭診所｜網站原型</p></div></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 示範診次資料：可依實際診所資訊調整
+    const clinicProfile = { name:"沐禾家庭診所", department:"家庭醫學科", address:"臺中市北區育德路 168 號", phone:"(04) 2233-6688" };
+    const sessionTypes = [
+      { name:"上午門診", weekday:"每日（週日除外）", start:"09:00", end:"12:00", limit:12 },
+      { name:"下午門診", weekday:"週一至週五", start:"14:00", end:"17:00", limit:10 },
+      { name:"晚間門診", weekday:"週一至週五", start:"18:00", end:"21:00", limit:12 }
+    ];
+    const slotsByDate = [
+      {date:"2026-11-30", label:"週一", slots:[["09:00–09:30",4,12],["09:30–10:00",9,12],["10:00–10:30",12,12],["14:00–14:30",2,10],["18:00–18:30",10,12],["19:00–19:30",12,12]]},
+      {date:"2026-12-01", label:"週二", slots:[["09:00–09:30",3,12],["10:00–10:30",8,12],["14:00–14:30",10,10],["15:00–15:30",5,10],["18:00–18:30",6,12],["19:00–19:30",2,12]]},
+      {date:"2026-12-02", label:"週三", slots:[["09:00–09:30",1,12],["10:00–10:30",4,12],["14:00–14:30",3,10],["15:00–15:30",9,10],["18:00–18:30",11,12]]},
+      {date:"2026-12-03", label:"週四", slots:[["09:00–09:30",12,12],["10:00–10:30",7,12],["14:00–14:30",2,10],["18:00–18:30",4,12],["19:00–19:30",9,12]]},
+      {date:"2026-12-04", label:"週五", slots:[["09:00–09:30",5,12],["10:00–10:30",10,12],["14:00–14:30",4,10],["15:00–15:30",10,10],["18:00–18:30",3,12]]}
+    ];
+    let selectedDate = slotsByDate[0].date;
+    let selectedSlot = null;
+    const dateRow = document.getElementById("dateRow");
+    const slotGrid = document.getElementById("slotGrid");
+    const summary = document.getElementById("selectedSummary");
+
+    function statusFor(booked, limit) {
+      if (booked >= limit) return {label:"額滿", cls:"full"};
+      if (booked / limit >= .75) return {label:"接近額滿", cls:"nearly"};
+      return {label:"可預約", cls:"available"};
+    }
+    function renderDates() {
+      dateRow.innerHTML = "";
+      slotsByDate.forEach(item => {
+        const d = new Date(item.date + "T00:00:00");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "date-btn" + (selectedDate === item.date ? " active" : "");
+        btn.innerHTML = `<span>${item.label}</span><strong>${d.getDate()}</strong><small>${d.getMonth()+1}月</small>`;
+        btn.setAttribute("aria-pressed", selectedDate === item.date ? "true" : "false");
+        btn.addEventListener("click", () => { selectedDate = item.date; selectedSlot = null; renderDates(); renderSlots(); updateSummary(); });
+        dateRow.appendChild(btn);
+      });
+    }
+    function renderSlots() {
+      slotGrid.innerHTML = "";
+      const day = slotsByDate.find(x => x.date === selectedDate);
+      day.slots.forEach(([time, booked, limit]) => {
+        const status = statusFor(booked, limit);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "slot" + (selectedSlot && selectedSlot.time === time ? " selected" : "");
+        button.disabled = status.label === "額滿";
+        button.innerHTML = `<span class="slot-time">${time}</span><span class="slot-count">已預約 ${booked} / ${limit} 名</span><span class="status ${status.cls}">${status.label}</span>`;
+        button.addEventListener("click", () => {
+          selectedSlot = {date:selectedDate, time, booked, limit};
+          renderSlots(); updateSummary();
+        });
+        slotGrid.appendChild(button);
+      });
+    }
+    function updateSummary() {
+      if (!selectedSlot) { summary.textContent = "尚未選擇預約時段"; return; }
+      summary.textContent = `已選擇：${selectedSlot.date}　${selectedSlot.time}｜此為預約需求，仍待診所確認`;
+    }
+    renderDates(); renderSlots();
+
+    document.getElementById("bookingForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      if (!selectedSlot) {
+        showToast("請先選擇一個尚有名額的預約時段。");
+        document.getElementById("dateRow").scrollIntoView({behavior:"smooth",block:"center"});
+        return;
+      }
+      if (!this.reportValidity()) return;
+      const formData = new FormData(this);
+      const patientRequest = {
+        name: formData.get("name"),
+        phone: formData.get("phone"),
+        symptoms: formData.get("symptoms"),
+        chronicPrescription: formData.get("chronicPrescription"),
+        smsReminder: formData.get("smsReminder") === "on",
+        followUpReminder: formData.get("followUpReminder") === "on",
+        cancellationRules: formData.get("cancellationRules"),
+        appointment: selectedSlot
+      };
+      // localStorage 僅供前端原型測試：資料會留在目前瀏覽器，不會傳送到診所伺服器。
+      // 請勿在此示範版本輸入真實病患個資或健康資料。
+      try {
+        const storageKey = "muheClinicDemoAppointments";
+        const savedRequests = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        const requestToSave = {
+          ...patientRequest,
+          createdAt: new Date().toISOString(),
+          id: `demo-${Date.now()}`
+        };
+        savedRequests.push(requestToSave);
+        localStorage.setItem(storageKey, JSON.stringify(savedRequests));
+
+        showToast(`已儲存示範預約！目前此瀏覽器共有 ${savedRequests.length} 筆紀錄。資料僅保存在本機，並非正式掛號。`);
+        console.log("localStorage 示範預約資料", requestToSave);
+        this.reset();
+        selectedSlot = null;
+        updateSummary();
+        renderSlots();
+      } catch (error) {
+        showToast("無法寫入瀏覽器儲存空間，請確認瀏覽器未封鎖 localStorage。");
+        console.error("localStorage 儲存失敗：", error);
+      }
+    });
+    // 開發測試用：在瀏覽器主控台輸入 getDemoAppointments() 可讀取紀錄；
+    // 輸入 clearDemoAppointments() 可清除本機示範紀錄。
+    function getDemoAppointments() {
+      return JSON.parse(localStorage.getItem("muheClinicDemoAppointments") || "[]");
+    }
+    function clearDemoAppointments() {
+      localStorage.removeItem("muheClinicDemoAppointments");
+      showToast("已清除本機示範預約紀錄。");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message; toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 4200);
+    }
+  </script>
+</body>
+</html>
